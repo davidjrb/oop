@@ -1,6 +1,6 @@
-# Object-Oriented Programming (OOP) in Python — A Practical Guide
+# Object-Oriented Programming (OOP) in C# — A Practical Guide
 
-This guide introduces **Object-Oriented Programming (OOP) in Python** in a clear, practical way.  
+This guide introduces **Object-Oriented Programming (OOP) in C#** in a clear, practical way.  
 It is designed for people who want to **build solid mental models**, not memorize syntax.
 
 The material focuses on:
@@ -10,7 +10,7 @@ The material focuses on:
 - small exercises
 - a simple project you can extend
 
-Everything works using the **Python standard library**. Optional tools are listed separately.
+Everything works using the **.NET 6+ SDK**.
 
 ---
 
@@ -20,45 +20,27 @@ You can work through this material at your own pace.
 
 Suggested approach:
 1. Read each section in order.
-2. Run the corresponding Python files.
+2. Run the corresponding C# files.
 3. Pause to experiment with small changes.
 4. Focus on *understanding behavior*, not perfection.
 
+### Running the Examples
+
+Since this is a C# project, you can run specific examples by selecting the **Startup Object** (the Class containing Main).
+
 Example workflow:
 ```bash
-python 00_setup_check.py
-python 01_names_objects.py
-python 02_class_basics.py
-...
+# Run 00_SetupCheck
+dotnet run --property:StartupObject=OOP.Program00
+
+# Run 01_ReferencesAndObjects
+dotnet run --property:StartupObject=OOP.Program01
+
+# Run 02_ClassBasics
+dotnet run --property:StartupObject=OOP.Program02
 ```
 
-If you have IPython installed, you may find it useful for experimentation:
-```bash
-ipython
-```
-
----
-
-## Optional tools (not required)
-
-These tools are **not necessary**, but many people find them helpful when learning and experimenting:
-
-- **ipython** — improved interactive shell
-- **pytest** — cleaner testing than `unittest`
-- **rich** — clearer terminal output
-- **ruff** — fast linter
-- **black** — automatic code formatting
-- **mypy** — optional type checking
-
-Install (when online):
-```bash
-python -m pip install -U ipython pytest rich ruff black mypy
-```
-
-Python also includes useful **offline help**:
-- `help(SomeClass)`
-- `python -m pydoc collections`
-- `python -m pydoc -b` (local documentation server)
+Alternatively, if you have `dotnet-script` installed, you can run `.cs` files directly, but the project structure above is recommended.
 
 ---
 
@@ -67,57 +49,56 @@ Python also includes useful **offline help**:
 This material can be worked through in several short sessions or a few longer ones.  
 The goal is **functional understanding**, not mastery on the first pass.
 
-### 1. Names, objects, and mutability
-Run: `01_names_objects.py`
+### 1. References, objects, and values
+Run: `dotnet run --property:StartupObject=OOP.Program01`
 
 Key ideas:
-- Names are **references**, not containers.
+- Class variables are **references**, not containers.
+- Structs (Value Types) are copied on assignment.
 - Objects have identity, type, and value.
-- Mutability explains many surprising behaviors.
 
 Visual:
 ![Names point to objects](images/names_objects.png)
 
 ---
 
-### 2. Classes, instances, and `self`
-Run: `02_class_basics.py`
+### 2. Classes, instances, and `this`
+Run: `dotnet run --property:StartupObject=OOP.Program02`
 
 You’ll learn:
 - what classes actually are
-- how instances are created
-- what `self` really means
+- how instances are created (`new`)
+- what `this` really means (implicit argument)
 
 Visual:
 ![Method call rewritten](images/self_call.png)
 
 ---
 
-### 3. Encapsulation and invariants
-Run: `03_invariants_properties.py`
+### 3. Encapsulation, Properties, and Invariants
+Run: `dotnet run --property:StartupObject=OOP.Program03`
 
 This section explains:
-- why methods exist
+- why properties (`get`/`set`) exist
 - how objects protect their own state
 - how rules stay consistent as code grows
 
 ---
 
-### 4. Special (“dunder”) methods
-Run: `04_dunder_methods.py`
+### 4. Special Methods and Operators
+Run: `dotnet run --property:StartupObject=OOP.Program04`
 
-You’ll see how Python lets objects behave naturally with:
-- printing
-- comparisons
-- arithmetic
-- container behavior
+You’ll see how C# lets objects behave naturally with:
+- `ToString()`
+- Operator Overloading (`operator +`)
+- Deconstruction (`Deconstruct`)
 
 ---
 
-### 5. Class attributes vs instance attributes
-Run: `05_class_vs_instance.py`
+### 5. Static vs Instance members
+Run: `dotnet run --property:StartupObject=OOP.Program05`
 
-This is a common source of bugs.
+This explains shared state vs per-object state.
 
 Visual:
 ![Class vs instance attributes](images/class_instance_attrs.png)
@@ -125,12 +106,12 @@ Visual:
 ---
 
 ### 6. Inheritance and polymorphism
-Run: `06_inheritance_polymorphism.py`
+Run: `dotnet run --property:StartupObject=OOP.Program06`
 
 Topics:
 - “is-a” relationships
-- shared interfaces
-- when inheritance helps — and when it hurts
+- shared interfaces (`abstract class` vs `interface`)
+- `virtual` and `override`
 
 Visual:
 ![Inheritance and MRO](images/inheritance_mro.png)
@@ -138,7 +119,7 @@ Visual:
 ---
 
 ### 7. Composition (often the better choice)
-Run: `07_composition.py`
+Run: `dotnet run --property:StartupObject=OOP.Program07`
 
 Most real systems are built with composition:
 - objects that *contain* other objects
@@ -150,14 +131,13 @@ Visual:
 
 ---
 
-### 8. Dataclasses and a small project
-Run: `08_dataclasses.py`  
-Then: `project_inventory.py`
+### 8. Records (Data Objects)
+Run: `dotnet run --property:StartupObject=OOP.Program08`
 
 You’ll build:
-- simple data objects
-- rule-enforcing classes
-- objects that collaborate cleanly
+- simple data objects using `record`
+- immutable structures
+- clean string representations
 
 ---
 
@@ -180,21 +160,20 @@ This helps with:
 
 ---
 
-## Names vs objects
+## References vs Objects
 
-In Python, names **refer to objects** — they don’t contain them.
+In C#, classes are **Reference Types**. Variables hold a reference (pointer) to the object location in memory.
 
 This explains:
-- why assignment doesn’t copy data
-- why mutations can affect multiple variables
-- why bugs appear when objects are shared unintentionally
+- why assignment doesn’t copy the whole object
+- why changes to one reference affect another
 
 Example:
-```python
-a = [1, 2]
-b = a
-b.append(3)
-print(a)  # [1, 2, 3]
+```csharp
+var a = new List<int> { 1, 2 };
+var b = a;
+b.Add(3);
+Console.WriteLine(string.Join(",", a));  // 1, 2, 3
 ```
 
 ---
@@ -204,81 +183,81 @@ print(a)  # [1, 2, 3]
 - A **class** defines behavior and structure
 - An **instance** is a concrete object created from that class
 
-```python
-class Dog:
-    pass
+```csharp
+public class Dog
+{
+}
 
-fido = Dog()
+var fido = new Dog();
 ```
 
 ---
 
-## What `self` means
+## What `this` means
 
 When you write:
-```python
-fido.bark(3)
+```csharp
+fido.Bark(3);
 ```
 
-Python internally treats it like:
-```python
-Dog.bark(fido, 3)
+The compiler treats it similar to:
+```csharp
+Dog.Bark(fido, 3);
 ```
 
-`self` is simply:
+`this` is simply:
 > the object the method is acting on
 
 ---
 
-## Encapsulation and invariants
+## Encapsulation and Invariants
 
 Encapsulation means:
 - state lives inside objects
-- changes go through methods
+- changes go through methods/properties
 - rules are enforced consistently
 
 An **invariant** is a rule that must always hold, such as:
 - a balance not going negative
 - a count not dropping below zero
 
-Placing invariants inside methods keeps systems reliable.
+Placing invariants inside properties/methods keeps systems reliable.
 
----
-
-## Class vs instance attributes
-
-- **Instance attributes** belong to one object
-- **Class attributes** are shared
-
-Common mistake:
-```python
-class Example:
-    items = []
-
-a = Example()
-b = Example()
-a.items.append(1)
-print(b.items)  # [1]
+```csharp
+private int _balance;
+public int Balance 
+{
+    get => _balance;
+    private set { if (value < 0) throw ...; _balance = value; }
+}
 ```
 
-Fix: initialize per-instance state in `__init__`.
+---
+
+## Static vs Instance members
+
+- **Instance members** belong to one object
+- **Static members** are shared by the class
 
 ---
 
-## Inheritance and polymorphism
+## Inheritance and Polymorphism
 
 Inheritance models specialization:
-```python
-class Animal:
-    def speak(self):
-        raise NotImplementedError
+```csharp
+public abstract class Animal 
+{
+    public abstract void Speak();
+}
 ```
 
 Polymorphism lets different objects respond to the same method:
-```python
-animals = [Dog(), Cat()]
-for a in animals:
-    print(a.speak())
+```csharp
+var animals = new List<Animal> { new Dog(), new Cat() };
+foreach (var a in animals) 
+{
+    a.Speak();
+}
 ```
 
 Important rule:
@@ -296,45 +275,27 @@ This approach usually leads to clearer, more flexible designs.
 
 ---
 
-## Dataclasses
+## Records
 
-When a class mostly stores data, `@dataclass` reduces boilerplate:
+When a class mostly stores data, `record` reduces boilerplate:
 
-```python
-from dataclasses import dataclass
-
-@dataclass
-class Point:
-    x: float
-    y: float
+```csharp
+public record Point(double X, double Y);
 ```
 
 It automatically provides:
 - constructors
-- readable representations
-- optional comparison and immutability
+- readable `ToString`
+- value-based equality
 
 ---
 
 # Exercises and project
 
 The exercises progress from simple to more challenging.
-The project ties everything together:
+The project (ProjectInventory) ties everything together:
 - state ownership
 - rule enforcement
 - object collaboration
 
 Work incrementally. Run code often.
-
----
-
-## Key takeaways
-
-If you remember only a few things:
-
-1. Names point to objects.
-2. Methods receive the instance as `self`.
-3. `__init__` sets state; it doesn’t create the object.
-4. Instance attributes are per-object; class attributes are shared.
-5. Enforce rules inside methods.
-6. Prefer composition unless “is-a” truly fits.
